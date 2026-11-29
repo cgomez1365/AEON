@@ -30,7 +30,7 @@ beforeAll(async () => {
   const app = express();
   app.use(express.json());
   app.get('/api/ping', (_q, r) => r.json({ ok: true }));
-  app.all('/api/build/blocks/*', (q, r) => {
+  app.all('/api/build/blocks/*splat', (q, r) => {
     seen.push(`${q.method} ${q.path}`);
     bodies.push(q.body);
     if (q.path.endsWith('/security/uninstall')) return r.status(409).json({ ok: false, error: 'security cannot be uninstalled' });

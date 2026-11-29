@@ -667,7 +667,7 @@ if (fs.existsSync(path.join(DIST, 'index.html'))) {
     }
   } catch (e) { console.warn('[UI] Could not compare the interface with its source:', e.message); }
   app.use(express.static(DIST));
-  app.get('*', (req, res, next) => {
+  app.get('/{*splat}', (req, res, next) => {
     if (req.path.startsWith('/api/') || req.path.startsWith('/events') || req.path.startsWith('/ws') || req.path.startsWith('/core') || req.path.startsWith('/block/')) return next();
     res.sendFile(path.join(DIST, 'index.html'));
   });
