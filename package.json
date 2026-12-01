@@ -46,7 +46,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "concurrently": "^10.0.7",
     "jspdf": "^4.2.1",
-    "vite": "^6.4.3",
+    "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   },
